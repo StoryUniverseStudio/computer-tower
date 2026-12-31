@@ -1,24 +1,57 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "computer-tower",
   "title": "Computer tower",
   "description": "One adjustable desktop computer tower for Blender, like those of about 2005, with a finished front and back.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/computer-tower",
-  "tags": [
-    "2000s",
-    "computer",
-    "desktop",
-    "electronics",
-    "modern",
-    "office",
-    "tower"
-  ],
+  "tags": ["2000s", "computer", "desktop", "electronics", "modern", "office", "tower"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "tower", "name": "Tower", "offer": {"kind": "node_group", "name": "Computer tower"}, "settings": {"Seed": 1}},
+    {
+      "id": "tower-one-drive",
+      "name": "Tower one drive",
+      "offer": {"kind": "node_group", "name": "Computer tower"},
+      "settings": {"Seed": 2, "Disc drives": 1, "Floppy drive": false}
+    },
+    {
+      "id": "tower-tall",
+      "name": "Tower tall",
+      "offer": {"kind": "node_group", "name": "Computer tower"},
+      "settings": {"Seed": 3, "Height": 0.48, "Width": 0.2, "Depth": 0.47, "Disc drives": 3}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Computer tower",
+        "kind": "node_group",
+        "file": "Computer tower.blend",
+        "settings": [
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.185, "min": 0.165, "max": 0.24},
+          {"name": "Height", "type": "number", "unit": "m", "default": 0.42, "min": 0.36, "max": 0.56},
+          {"name": "Depth", "type": "number", "unit": "m", "default": 0.43, "min": 0.36, "max": 0.56},
+          {"name": "Disc drives", "type": "integer", "default": 2, "min": 0, "max": 3},
+          {"name": "Floppy drive", "type": "boolean", "default": true},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Case", "Front", "Trim", "Buttons", "Metal", "Light"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Computer tower", "kind": "object", "file": "Computer tower.blend"}
+    ]
   }
 }
